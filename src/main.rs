@@ -81,10 +81,7 @@ fn dir(base: &PathBuf, path: &PathBuf) -> io::Result<Vec<u8>> {
             let name = name.to_str().unwrap();
             let dir_mark = if f.is_dir() { "/" } else { "" };
             buf.write_all(
-                format!(
-                    "<li><a href=\"/{href}{dir_mark}\">{name}{dir_mark}</li>",
-                )
-                .as_bytes(),
+                format!("<li><a href=\"/{href}{dir_mark}\">{name}{dir_mark}</li>",).as_bytes(),
             )?;
         }
     }
