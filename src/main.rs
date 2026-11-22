@@ -117,7 +117,7 @@ async fn handle_get(req: HttpRequest, data: Data<PathBuf>) -> impl Responder {
                 req.path().purple(),
                 index.to_string_lossy().blue()
             );
-            let index = NamedFile::open_async(index).await.unwrap();
+            let index = NamedFile::open(index).unwrap();
             index.into_response(&req)
         } else {
             info!(
@@ -135,9 +135,7 @@ async fn handle_get(req: HttpRequest, data: Data<PathBuf>) -> impl Responder {
             req.path().purple(),
             actual_path.to_string_lossy().blue()
         );
-        let file = actix_files::NamedFile::open_async(actual_path)
-            .await
-            .unwrap();
+        let file = actix_files::NamedFile::open(actual_path).unwrap();
         file.into_response(&req)
     }
 }
