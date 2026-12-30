@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-actix-web = "4"
+actix-web = { version = "4", default-features = false, features = ["macros"] }
 actix-files = "0"
 clap = { version = "4", features = ["derive"] }
 colored = "3"
